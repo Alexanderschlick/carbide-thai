@@ -110,7 +110,9 @@ h2.rt{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:26px;text
 .refbox{font-family:'IBM Plex Mono',monospace;font-size:22px;letter-spacing:2px;color:var(--gold);background:var(--panel);border:1px dashed var(--gold);border-radius:10px;padding:14px;margin:16px 0;display:inline-block}
 .savehint{font-size:12px;color:var(--muted);margin:0 0 18px}
 .linebtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:var(--line);color:#fff;border:none;border-radius:10px;padding:16px;font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:600;text-decoration:none;text-align:center;margin:6px 0}
-.linebtn svg{width:20px;height:20px;fill:#fff}
+.linebtn.primary{margin:2px 0 18px;padding:18px 14px;font-size:clamp(16px,4.6vw,19px);line-height:1.35;box-shadow:0 8px 22px rgba(6,199,85,.28)}
+.linebtn svg{width:22px;height:22px;fill:#fff;flex:none}
+#payoutBlock{display:none!important}
 .linehint{font-size:12px;color:var(--muted);margin:8px 0 18px;line-height:1.5}
 .scard{text-align:left;border:1px solid var(--hair);background:var(--panel);border-radius:12px;padding:20px;margin-top:8px;font-size:14px;line-height:1.7}
 .scard b{color:var(--ink)}
@@ -147,13 +149,19 @@ h2.rt{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:26px;text
     <span class="eyebrow">[ <span class="th">รับซื้อทังสเตนคาร์ไบด์</span><span class="en">Tungsten carbide buyers</span> ]</span>
     <h1 class="gk"><span class="th">ขายคาร์ไบด์เก่า<br>รับราคาทันที</span><span class="en">Sell your carbide<br>get an instant price</span></h1>
 
+    <a class="linebtn primary gk" id="lineOffer" href="https://line.me/R/oaMessage/@280uqpab/?text=%E0%B8%A3%E0%B8%B2%E0%B8%84%E0%B8%B2%E0%B8%A7%E0%B8%B1%E0%B8%99%E0%B8%99%E0%B8%B5%E0%B9%89" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 5.6 2 10.1c0 4 3.6 7.4 8.5 8 .3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.6s5.9-3.5 8-6c1.5-1.6 2.1-3.2 2.1-5C22 5.6 17.5 2 12 2z"/></svg>
+      <span class="th">ส่งรูปทาง LINE รู้ราคาทันที</span><span class="en">Send photos on LINE — instant price</span>
+    </a>
+    <script>(function(){var src='';try{src=(new URLSearchParams(location.search).get('utm_source')||'').trim().toLowerCase();}catch(e){}var text='ราคาวันนี้';if(src.indexOf('facebook')!==-1||src==='fb')text='ราคาวันนี้ FB';else if(src.indexOf('google')!==-1)text='ราคาวันนี้ Google';var a=document.getElementById('lineOffer');if(a)a.href='https://line.me/R/oaMessage/@280uqpab/?text='+encodeURIComponent(text);})();</script>
+
     <div class="quote">
       <div class="lbl"><span class="th">รับซื้อสูงสุด</span><span class="en">We pay up to</span></div>
       <div class="amt gk" id="teaser">฿2,300<u>/kg</u></div>
       <div class="sub"><span class="th">คาร์ไบด์อินเสิร์ท · ราคาอัปเดตทุกวัน</span><span class="en">Carbide inserts · priced daily</span></div>
     </div>
     <div class="specrow">
-      <span class="spec"><span class="th">รับตั้งแต่ 1 กก.</span><span class="en">FROM 1 KG</span></span>
+      <span class="spec"><span class="th">รับตั้งแต่ 3 กก.</span><span class="en">FROM 3 KG</span></span>
       <span class="spec"><span class="th">จ่ายทันที</span><span class="en">INSTANT PAY</span></span>
     </div>
     <div class="paynote" style="margin:14px 0;padding:12px 14px;border:1px solid #c9a35c;border-radius:12px;background:rgba(201,163,92,.10);display:flex;gap:10px;align-items:flex-start">
@@ -175,31 +183,15 @@ h2.rt{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:26px;text
 
     <div class="step-label">02 · <span class="th">ใส่น้ำหนัก</span><span class="en">Enter weight</span></div>
     <div style="font-size:13px;color:#8493ab;margin:-4px 0 10px"><span class="th">ไม่แน่ใจว่าเป็นประเภทไหน? </span><span class="en">Not sure which type? </span><a href="/scan.html" style="color:#d4a73a">📷 <span class="th">ถ่ายรูปเช็คเลย</span><span class="en">Check with a photo</span></a></div>
-    <div class="weight"><input type="number" id="weight" min="1" step="0.5" inputmode="decimal" placeholder="e.g. 10" oninput="calcPrice()"><div class="u">kg</div></div>
+    <div class="weight"><input type="number" id="weight" min="3" step="0.5" inputmode="decimal" placeholder="e.g. 10" oninput="calcPrice()"><div class="u">kg</div></div>
+    <div style="font-size:12px;color:var(--muted);margin-top:4px"><span class="th">ขั้นต่ำ 3 กก.</span><span class="en">Minimum 3 kg</span></div>
     <div class="pbox" id="pbox"><div class="l"><span class="th">ราคาประเมิน</span><span class="en">Estimated price</span></div><div class="v" id="pv">฿0</div><div class="t" id="pt"></div></div>
 
     <div class="lineAlt" style="margin:16px 0;padding:14px 16px;border:1px dashed var(--gold,#c8a84e);border-radius:12px;text-align:center;background:rgba(6,199,85,.06)"><div style="font-size:14px;line-height:1.45;margin-bottom:10px"><span class="th">ไม่สะดวกกรอกฟอร์ม? 📸 ส่งรูปคาร์ไบด์ทาง LINE รับราคายืนยันจากทีมงานได้เลย</span><span class="en">Prefer not to fill the form? 📸 Send photos on LINE and our team confirms your price.</span></div><a class="linetag" href="https://line.me/R/ti/p/@280uqpab" target="_blank" rel="noopener" style="display:inline-block;background:#06C755;color:#fff;font-weight:700;padding:11px 24px;border-radius:9px;text-decoration:none;font-size:15px"><span class="th">แชทผ่าน LINE เลย</span><span class="en">Chat on LINE</span> · @280uqpab</a><div style="margin-top:9px;font-size:13px;color:var(--steel,#88a)"><span class="th">หรือโทร/สอบถามทีมงาน 📞 <b>064-636-4542</b> (จ.–ส. เวลาทำการ)</span><span class="en">or call our team 📞 <b>064-636-4542</b> (Mon–Sat)</span></div></div>
 
-    <div class="step-label">03 · <span class="th">วิธีส่งของ</span><span class="en">Delivery</span></div>
-    <div class="delivery">
-      <button class="dbtn" id="d-parcel" onclick="pickDelivery('parcel',this)">
-        <svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8"/></svg>
-        <div class="nm"><span class="th">ส่งพัสดุ</span><span class="en">Parcel</span></div><div class="sb"><span class="th">ส่งฟรี</span><span class="en">Free</span></div></button>
-      <button class="dbtn" id="d-self" onclick="pickDelivery('self',this)">
-        <svg viewBox="0 0 24 24"><path d="M3 21V9l9-6 9 6v12M9 21v-6h6v6"/></svg>
-        <div class="nm"><span class="th">ส่งเอง</span><span class="en">Self</span></div><div class="sb"><span class="th">นัดหมาย</span><span class="en">By appt.</span></div></button>
-      <button class="dbtn" id="d-grab" onclick="pickDelivery('grab',this)">
-        <svg viewBox="0 0 24 24"><path d="M5 16l1.5-5h11L19 16M6 16h12"/><circle cx="8" cy="17.5" r="1.4"/><circle cx="16" cy="17.5" r="1.4"/></svg>
-        <div class="nm">Grab</div><div class="sb">BKK+</div></button>
-    </div>
-    <div class="dinfo" id="i-parcel"><span class="th">📦 <b>ส่งพัสดุฟรี</b> — เราคืนค่าส่งให้ (Kerry / J&T / ไปรษณีย์ไทย) ที่อยู่จัดส่งในกรุงเทพฯ (เขตประเวศ) แสดงหลังยืนยันการขาย เขียนหมายเลขอ้างอิงบนกล่อง</span><span class="en">📦 <b>Free parcel</b> — shipping (Kerry / J&T / Thailand Post) is reimbursed. The ship-to address in Bangkok (Prawet) is shown after you confirm. Write your reference number on the box.</span></div>
-    <div class="dinfo" id="i-self"><span class="th">🏭 <b>มาส่งเอง (นัดหมายล่วงหน้า)</b> — จุดรับซื้อ: เขตประเวศ กรุงเทพฯ (ศรีนครินทร์ ซอย 38) ที่อยู่เต็มแสดงหลังยืนยันการขาย ทีมงานจะติดต่อคุณภายใน 24 ชม. เพื่อนัดวันและเวลา</span><span class="en">🏭 <b>Self-delivery (by appointment)</b> — receiving point: Prawet, Bangkok (Srinakarin Soi 38). Full address after you confirm; our team contacts you within 24 h to agree day and time.</span></div>
-    <div class="dinfo" id="i-grab"><span class="th">🛵 <b>ส่งด้วย Grab</b> — เราคืนค่าส่งให้ ส่งไปที่จุดรับซื้อเขตประเวศ (ที่อยู่เต็มแสดงหลังยืนยัน) ทีมงานจะติดต่อคุณภายใน 24 ชม. เพื่อนัดเวลา กรุณาอย่าเรียก Grab ก่อนได้รับการยืนยัน</span><span class="en">🛵 <b>Send by Grab</b> — we reimburse the fare. Delivery to our receiving point in Prawet (full address after you confirm). Our team contacts you within 24 h to agree the time. Please don't book a Grab before we confirm.</span></div>
-
-    <div class="step-label">04 · <span class="th">ข้อมูลติดต่อ</span><span class="en">Contact</span></div>
-    <div class="field"><label><span class="th">ชื่อ-นามสกุล *</span><span class="en">Full name *</span></label><input type="text" id="fullName" autocomplete="name" placeholder="Full name"></div>
+    <div class="step-label">03 · <span class="th">ข้อมูลติดต่อ</span><span class="en">Contact</span></div>
     <div class="field"><label><span class="th">เบอร์โทร / พร้อมเพย์ *</span><span class="en">Phone / PromptPay *</span></label><input type="tel" id="phone" inputmode="tel" autocomplete="tel" placeholder="08X-XXX-XXXX"><div style="font-size:11px;color:var(--muted);margin-top:4px"><span class="th">💰 เราโอนเงินให้คุณผ่านพร้อมเพย์ที่ผูกกับเบอร์นี้</span><span class="en">💰 We pay you by PromptPay linked to this number</span></div></div>
-    <div class="field"><label>LINE ID <span class="th">(ไม่บังคับ)</span><span class="en">(optional)</span></label><input type="text" id="lineId" placeholder="@yourlineid"></div>
+    <div class="field"><label><span class="th">ชื่อ-นามสกุล</span><span class="en">Full name</span> <span class="th">(ไม่บังคับ)</span><span class="en">(optional)</span></label><input type="text" id="fullName" autocomplete="name"></div>
 
     <button class="submit gk" id="reviewBtn" onclick="showReview()"><span class="th">ตรวจสอบรายการขาย</span><span class="en">Review my sale</span> →</button>
     <div class="err" id="err"></div>
@@ -280,6 +272,10 @@ h2.rt{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:26px;text
       <span class="en">🏭 <b>Receiving point (by appointment only):</b><br>ASIA-TRADE.NET CO., LTD. (ThaiCarbide receiving point)<br>59 Muban Mitraphab, Srinakarin Soi 38, Nongbon, Prawet, Bangkok 10250<br>📍 <a href="https://maps.app.goo.gl/ttvE8mRVwmVugQ6J7" target="_blank" rel="noopener">Google Maps</a><br><br>📞 The ThaiCarbide team contacts you by LINE or phone within 24 hours to agree day and time. Weighing in front of you, payment on the spot by PromptPay.<br><br>⚠️ <b>Please do not come before we confirm day and time.</b> Show your reference number on arrival.</span>
       <span class="zh">🏭 <b>收货点（仅限预约）：</b><br>ASIA-TRADE.NET CO., LTD.（ThaiCarbide 收货点）<br>59 Muban Mitraphab, Srinakarin Soi 38, Nongbon, Prawet, Bangkok 10250<br>📍 <a href="https://maps.app.goo.gl/ttvE8mRVwmVugQ6J7" target="_blank" rel="noopener">Google Maps</a><br><br>📞 ThaiCarbide 团队将在 24 小时内通过 LINE 或电话联系您，约定日期和时间。当面称重，PromptPay 即时付款。<br><br>⚠️ <b>在我们确认日期和时间之前请勿前往。</b>到达时请出示您的参考编号。</span>
     </div>
+    <div class="scard" id="s-later" style="display:none">
+      <span class="th">📞 <b>ทีมงานจะติดต่อเพื่อนัดวิธีส่ง</b> — ส่งพัสดุฟรี มาส่งเอง หรือ Grab · แจ้งหมายเลขอ้างอิงเมื่อส่งของ</span>
+      <span class="en">📞 <b>We'll contact you to arrange delivery</b> — free parcel, drop-off, or Grab · quote your reference when you send the material.</span>
+    </div>
     <div class="scard" id="s-grab" style="display:none">
       <span class="th">🛵 <b>ที่อยู่สำหรับส่ง Grab:</b><br>ASIA-TRADE.NET CO., LTD. (ThaiCarbide จุดรับซื้อ)<br>59 หมู่บ้านมิตรภาพ ศรีนครินทร์ ซอย 38 แขวงหนองบอน เขตประเวศ กรุงเทพฯ 10250<br>📍 <a href="https://maps.app.goo.gl/ttvE8mRVwmVugQ6J7" target="_blank" rel="noopener">Google Maps</a><br><br>📞 ทีม ThaiCarbide จะติดต่อคุณภายใน 24 ชั่วโมง เพื่อนัดเวลาที่มีคนรับของ เขียนหมายเลขอ้างอิงบนกล่อง เราคืนค่าส่งให้พร้อมการจ่ายเงิน<br><br>⚠️ <b>กรุณาอย่าเรียก Grab ก่อนได้รับการยืนยันเวลาจากเรา</b></span>
       <span class="en">🛵 <b>Grab delivery address:</b><br>ASIA-TRADE.NET CO., LTD. (ThaiCarbide receiving point)<br>59 Muban Mitraphab, Srinakarin Soi 38, Nongbon, Prawet, Bangkok 10250<br>📍 <a href="https://maps.app.goo.gl/ttvE8mRVwmVugQ6J7" target="_blank" rel="noopener">Google Maps</a><br><br>📞 The ThaiCarbide team contacts you within 24 hours to agree a time when someone is there to receive. Write your reference number on the box. Fare is reimbursed with your payment.<br><br>⚠️ <b>Please do not book a Grab before we confirm the time.</b></span>
@@ -288,7 +284,7 @@ h2.rt{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:26px;text
 
     <div class="timeline">
       <span class="hd"><span class="th">ขั้นตอนต่อไป</span><span class="en">What happens next</span></span>
-      <div class="ti"><span class="num">1</span><span><b><span class="th">ส่งหรือนำคาร์ไบด์มาให้เรา</span><span class="en">Send or bring your carbide</span></b> — <span class="th">ตามวิธีด้านบน พร้อมหมายเลขอ้างอิง</span><span class="en">using the method above, with your reference.</span></span></div>
+      <div class="ti"><span class="num">1</span><span><b><span class="th">ส่งหรือนำคาร์ไบด์มาให้เรา</span><span class="en">Send or bring your carbide</span></b> — <span class="th">ทีมงานนัดวิธีส่ง พร้อมหมายเลขอ้างอิง</span><span class="en">we arrange delivery; keep your reference.</span></span></div>
       <div class="ti"><span class="num">2</span><span><b><span class="th">เราชั่งและตรวจสอบ</span><span class="en">We weigh &amp; inspect</span></b> — <span class="th">พร้อมรายงานน้ำหนักให้คุณ</span><span class="en">and share a full weight report with you.</span></span></div>
       <div class="ti"><span class="num">3</span><span><b><span class="th">รับเงินทันทีผ่านพร้อมเพย์</span><span class="en">Get paid instantly by PromptPay</span></b> — <span class="th">ในราคาที่ล็อกไว้</span><span class="en">at your locked rate.</span></span></div>
     </div>
@@ -321,16 +317,14 @@ function showReview(){
   const phone=document.getElementById('phone').value.trim();
   document.getElementById('err').style.display='none';
   if(!selKey)return showErr('err',isEn?'Please select a carbide type.':'กรุณาเลือกประเภทคาร์ไบด์ครับ');
-  if(!w||w<1)return showErr('err',isEn?'Please enter the weight (from 1 kg).':'กรุณาใส่น้ำหนัก (ตั้งแต่ 1 กก.) ครับ');
-  if(!selDeliv)return showErr('err',isEn?'Please choose a delivery method.':'กรุณาเลือกวิธีส่งครับ');
-  if(!fullName)return showErr('err',isEn?'Please enter your full name.':'กรุณาใส่ชื่อ-นามสกุลครับ');
+  if(!w||w<3)return showErr('err',isEn?'Please enter the weight (from 3 kg).':'กรุณาใส่น้ำหนัก (ตั้งแต่ 3 กก.) ครับ');
   if(!phone)return showErr('err',isEn?'Please enter a phone number.':'กรุณาใส่เบอร์โทรครับ');
   const p=PRICES[selKey];const ppk=tierPrice(p,w);const total=Math.round(w*ppk);
   document.getElementById('r-mat').textContent=L(MATLBL[selKey]);
   document.getElementById('r-weight').textContent=w+' kg';
   document.getElementById('r-ppk').textContent=fmt(ppk)+'/kg · '+tierLabel(w);
-  document.getElementById('r-deliv').textContent=L(DELIVLBL[selDeliv]);
-  document.getElementById('r-contact').textContent=fullName+' · '+phone;
+  document.getElementById('r-deliv').textContent=selDeliv&&DELIVLBL[selDeliv]?L(DELIVLBL[selDeliv]):(isEn?'We will arrange delivery':'ทีมงานจะนัดวิธีส่ง');
+  document.getElementById('r-contact').textContent=fullName?(fullName+' · '+phone):phone;
   document.getElementById('r-total').textContent=fmt(total);
   document.getElementById('form').style.display='none';
   document.getElementById('review').style.display='block';
@@ -340,7 +334,7 @@ function showReview(){
 function editDetails(){document.getElementById('review').style.display='none';document.getElementById('form').style.display='block';setStep(1);window.scrollTo(0,0);}
 async function confirmSale(){
   const isEn=document.body.classList.contains('lang-en');
-  const lineId=document.getElementById('lineId').value.trim();const fullName=document.getElementById('fullName').value.trim();
+  const lineEl=document.getElementById('lineId');const lineId=lineEl?lineEl.value.trim():'';const fullName=document.getElementById('fullName').value.trim();
   const phone=document.getElementById('phone').value.trim();
   const w=parseFloat(document.getElementById('weight').value)||null;const btn=document.getElementById('confirmBtn');
   document.getElementById('err2').style.display='none';
@@ -348,6 +342,9 @@ async function confirmSale(){
   const p=PRICES[selKey]||{};const ppk=w?tierPrice(p,w):null;const total=(ppk&&w)?Math.round(w*ppk):null;
   const _sig=[selName,w,(phone||lineId||''),selDeliv].join('|');var _dup=null;try{var _l=JSON.parse(sessionStorage.getItem('tc_lastOrder')||'null');if(_l&&_l.sig===_sig&&(Date.now()-_l.ts)<1800000)_dup=_l.ref;}catch(_e){}
   const ref=_dup||('TC-'+Date.now().toString(36).toUpperCase());
+  if(!selDeliv)selDeliv='';
+  const _origFetch=window.fetch.bind(window);
+  window.fetch=function(input,init){return _origFetch(input,init).then(function(res){var u=typeof input==='string'?input:(input&&input.url)||'';if(!res.ok&&(u.indexOf('/rest/v1/leads')!==-1||u.indexOf('/rest/v1/orders')!==-1))throw new Error('submit');return res;});};
   try{
     if(!_dup){await fetch(SB_URL+'/rest/v1/leads',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({line_id:lineId||null,display_name:fullName,phone:phone||null,material_type:selName,weight_kg:w,price_shown:total,quoted_price:total,status:'new',source:'sell-lp',notes:'Ref: '+ref+' | Delivery: '+selDeliv,utm:(window.tcUtm&&tcUtm())||null})});
     await fetch(SB_URL+'/rest/v1/orders',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({name:fullName,phone:phone||null,line_id:lineId,ref:ref,material:selName,weight_ordered:w,price_per_kg:ppk,total_amount:total,status:'neu',delivery_method:selDeliv,parcel_status:selDeliv==='self'?null:'waiting',notes:'Source: sell-lp | Ref: '+ref+' | Delivery: '+selDeliv,utm:(window.tcUtm&&tcUtm())||null})});
@@ -359,17 +356,19 @@ async function confirmSale(){
     document.getElementById('rc-mat').textContent=L(MATLBL[selKey]);
     document.getElementById('rc-weight').textContent=(w||'—')+' kg';
     document.getElementById('rc-ppk').textContent=ppk!=null?fmt(ppk)+'/kg':'—';
-    document.getElementById('rc-deliv').textContent=L(DELIVLBL[selDeliv]);
+    document.getElementById('rc-deliv').textContent=selDeliv&&DELIVLBL[selDeliv]?L(DELIVLBL[selDeliv]):(isEn?'We will arrange delivery':'ทีมงานจะนัดวิธีส่ง');
     document.getElementById('rc-total').textContent=total!=null?fmt(total):'—';
     // LINE confirmation deep link (pre-filled with reference — seller taps send, bot replies)
-    const dmsg='ยืนยันการขาย / Confirm sale\\nRef: '+ref+'\\n'+selName+' · '+(w||'—')+'kg · '+(total!=null?fmt(total):'—')+'\\nDelivery: '+selDeliv;
+    const dmsg='ยืนยันการขาย / Confirm sale\\nRef: '+ref+'\\n'+selName+' · '+(w||'—')+'kg · '+(total!=null?fmt(total):'—')+'\\nDelivery: '+(selDeliv||'—');
     document.getElementById('lineConfirm').href='https://line.me/R/oaMessage/'+LINE_OA+'/?'+encodeURIComponent(dmsg);
     document.getElementById('s-parcel').style.display=selDeliv==='parcel'?'block':'none';
     document.getElementById('s-self').style.display=selDeliv==='self'?'block':'none';
     document.getElementById('s-grab').style.display=selDeliv==='grab'?'block':'none';
+    var later=document.getElementById('s-later');if(later)later.style.display=selDeliv?'none':'block';
     document.getElementById('review').style.display='none';
     document.getElementById('success').style.display='block';setStep(3);window.scrollTo(0,0);
-  }catch(e){btn.disabled=false;btn.textContent=isEn?'🔒 Lock price & confirm sale':'🔒 ล็อกราคา · ยืนยันการขาย';showErr('err2',isEn?'Something went wrong. Try again or contact LINE @280uqpab':'เกิดข้อผิดพลาด ลองใหม่ หรือติดต่อ LINE @280uqpab');}
+  }catch(e){window.fetch=_origFetch;btn.disabled=false;btn.textContent=isEn?'🔒 Lock price & confirm sale':'🔒 ล็อกราคา · ยืนยันการขาย';showErr('err2',isEn?'Something went wrong. Try again or contact LINE @280uqpab':'เกิดข้อผิดพลาด ลองใหม่ หรือติดต่อ LINE @280uqpab');}
+  window.fetch=_origFetch;
 }
 function setLang(l){document.body.classList.remove('lang-th','lang-en');document.body.classList.add('lang-'+l);document.getElementById('lb-th').classList.toggle('on',l==='th');document.getElementById('lb-en').classList.toggle('on',l==='en');try{localStorage.setItem('tc-lang',l)}catch(e){}}
 (function(){try{setLang(localStorage.getItem('tc-lang')||'th')}catch(e){setLang('th')}})();
