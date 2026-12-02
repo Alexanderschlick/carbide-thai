@@ -1,11 +1,12 @@
 name: Update Prices from HM24
 
 on:
-  schedule:
-    # 08:00 Bangkok time = 01:00 UTC (UTC+7)
-    - cron: '0 1 * * *'
-    # 20:00 Bangkok time = 13:00 UTC (UTC+7)
-    - cron: '0 13 * * *'
+  # schedule paused 2.12.2026 because manual buy prices 2,200-2,300 THB are live and the action would overwrite them; re-enable by restoring the cron.
+  # schedule:
+  #   # 08:00 Bangkok time = 01:00 UTC (UTC+7)
+  #   - cron: '0 1 * * *'
+  #   # 20:00 Bangkok time = 13:00 UTC (UTC+7)
+  #   - cron: '0 13 * * *'
   workflow_dispatch:   # manual trigger from GitHub Actions UI
 
 jobs:

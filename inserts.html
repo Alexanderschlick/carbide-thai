@@ -117,7 +117,7 @@ footer .legal{font-size:12px;color:var(--muted);margin-top:22px;padding-top:18px
 </div><div class="legal">ThaiCarbide is operated by <b style="color:var(--steel)">Arden Holdings Global Limited</b> (Hong Kong · CR 80816708). © 2026 ThaiCarbide. <span class="th">ราคาโดยประมาณ ยืนยันหลังชั่งน้ำหนัก</span><span class="en">Prices are estimates, confirmed after weighing.</span></div></div></footer>
 <script>
 const SB_URL='https://ltupwgytuayzopnsdvpc.supabase.co',SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx0dXB3Z3l0dWF5em9wbnNkdnBjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzI5OTg5MzIsImV4cCI6MjA4ODU3NDkzMn0.bwPshMqh_NZc7MBSzbzbezOeMWm3e81iz3rJJSrrZhE';
-const KEY='carbide_inserts',FALLBACK=2135;
+const KEY='carbide_inserts',FALLBACK=2300;
 function setTeaser(v){document.getElementById('teaser').innerHTML='฿'+Number(v).toLocaleString('en-US')+'<u>/kg</u>';}
 setTeaser(FALLBACK);
 fetch(SB_URL+'/rest/v1/prices?key=eq.'+KEY+'&select=teaser_thb',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}}).then(r=>r.json()).then(d=>{if(d&&d[0])setTeaser(d[0].teaser_thb);}).catch(()=>{});
