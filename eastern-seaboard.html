@@ -121,7 +121,7 @@ footer .legal{font-size:12px;color:var(--muted);margin-top:22px;padding-top:18px
 <script>
 const SB_URL='https://ltupwgytuayzopnsdvpc.supabase.co',SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx0dXB3Z3l0dWF5em9wbnNkdnBjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzI5OTg5MzIsImV4cCI6MjA4ODU3NDkzMn0.bwPshMqh_NZc7MBSzbzbezOeMWm3e81iz3rJJSrrZhE';
 function setTeaser(v){document.getElementById('teaser').innerHTML='฿'+Number(v).toLocaleString('en-US')+'<u>/kg</u>';}
-setTeaser(2300);
+setTeaser(2215);
 fetch(SB_URL+'/rest/v1/prices?key=eq.carbide_inserts&select=teaser_thb',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}}).then(r=>r.json()).then(d=>{if(d&&d[0])setTeaser(d[0].teaser_thb);}).catch(()=>{});
 function setLang(l){document.body.classList.remove('lang-th','lang-en');document.body.classList.add('lang-'+l);document.getElementById('lb-th').classList.toggle('on',l==='th');document.getElementById('lb-en').classList.toggle('on',l==='en');try{localStorage.setItem('tc-lang',l)}catch(e){}}
 (function(){try{setLang(localStorage.getItem('tc-lang')||'th')}catch(e){setLang('th')}})();
