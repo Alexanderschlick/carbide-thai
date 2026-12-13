@@ -87,7 +87,7 @@ footer .legal{font-size:12px;color:var(--muted);margin-top:22px;padding-top:18px
   <span class="eyebrow">[ <span class="th">รับซื้อทังสเตนคาร์ไบด์ · ไทย</span><span class="en">Tungsten carbide buyers · Thailand</span> ]</span>
   <h1 class="gk"><span class="th">รับซื้อ<span class="g">ดอกสว่าน & เอ็นมิล</span> คาร์ไบด์</span><span class="en">The best price for <span class="g">carbide drills &amp; end mills</span></span></h1>
   <p class="lead"><span class="th">ดอกสว่าน เอ็นมิล รีมเมอร์ คาร์ไบด์แท่ง (VHM) ทั้งใหม่ ใช้แล้ว และหัก — รับราคาทันที</span><span class="en">Solid carbide (VHM) drills, end mills and reamers — new, used or broken. Instant price.</span></p>
-  <div class="quote"><div class="lbl"><span class="th">รับซื้อสูงสุด</span><span class="en">We pay up to</span></div><div class="amt gk" id="teaser">฿0<u>/kg</u></div></div>
+  <div class="quote"><div class="lbl"><span class="th">รับซื้อสูงสุด</span><span class="en">We pay up to</span></div><div class="amt gk" id="teaser">฿2,200<u>/kg</u></div><div style="margin-top:12px;border-top:1px solid rgba(159,176,210,.15);padding-top:8px;text-align:left;min-width:260px"><div style="display:flex;justify-content:space-between;font-size:13px;padding:3px 0;color:#8493ab"><span><span class="th">&lt; 10 กก.</span><span class="en">&lt; 10 kg</span></span><span id="t-u10" style="font-family:'IBM Plex Mono',monospace;color:#9fb0c6">฿2,000</span></div><div style="display:flex;justify-content:space-between;font-size:13px;padding:3px 0;color:#8493ab"><span>10–30 <span class="th">กก.</span><span class="en">kg</span></span><span id="t-1030" style="font-family:'IBM Plex Mono',monospace;color:#9fb0c6">฿2,100</span></div><div style="display:flex;justify-content:space-between;font-size:13px;padding:3px 0;color:#8493ab"><span>30–100 <span class="th">กก.</span><span class="en">kg</span></span><span id="t-30100" style="font-family:'IBM Plex Mono',monospace;color:#9fb0c6">฿2,150</span></div><div style="display:flex;justify-content:space-between;font-size:13px;padding:3px 0;color:#8493ab"><span>≥100 <span class="th">กก.</span><span class="en">kg</span></span><span id="t-100" style="font-family:'IBM Plex Mono',monospace;color:#9fb0c6">฿2,200</span></div></div></div>
   <div class="chips"><span class="chip">VHM</span><span class="chip">END MILLS</span><span class="chip">DRILLS</span><span class="chip">REAMERS</span></div>
   <div class="cta" style="margin-top:26px">
     <a class="btn btn-primary gk" href="/sell.html"><span class="th">รับราคาทันที</span><span class="en">Get my price</span> →</a>
@@ -117,10 +117,12 @@ footer .legal{font-size:12px;color:var(--muted);margin-top:22px;padding-top:18px
 </div><div class="legal">ThaiCarbide is operated by <b style="color:var(--steel)">Arden Holdings Global Limited</b> (Hong Kong · CR 80816708). © 2026 ThaiCarbide. <span class="th">ราคาโดยประมาณ ยืนยันหลังชั่งน้ำหนัก</span><span class="en">Prices are estimates, confirmed after weighing.</span></div></div></footer>
 <script>
 const SB_URL='https://ltupwgytuayzopnsdvpc.supabase.co',SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx0dXB3Z3l0dWF5em9wbnNkdnBjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzI5OTg5MzIsImV4cCI6MjA4ODU3NDkzMn0.bwPshMqh_NZc7MBSzbzbezOeMWm3e81iz3rJJSrrZhE';
-const KEY='carbide_drills',FALLBACK=2215;
-function setTeaser(v){document.getElementById('teaser').innerHTML='฿'+Number(v).toLocaleString('en-US')+'<u>/kg</u>';}
-setTeaser(FALLBACK);
-fetch(SB_URL+'/rest/v1/prices?key=eq.'+KEY+'&select=teaser_thb',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}}).then(r=>r.json()).then(d=>{if(d&&d[0])setTeaser(d[0].teaser_thb);}).catch(()=>{});
+const KEY='carbide_drills',FALLBACK={tier_under10:2000,tier_10_30:2100,tier_30_50:2150,tier_100plus:2200,teaser_thb:2200};
+function fmt(n){return '฿'+Number(n).toLocaleString('en-US');}
+function topTier(p){const raw=p.tier_100plus;return (raw==null||raw==='')?+p.tier_30_50:+raw;}
+function paint(p){document.getElementById('teaser').innerHTML=fmt(p.teaser_thb)+'<u>/kg</u>';document.getElementById('t-u10').textContent=fmt(p.tier_under10);document.getElementById('t-1030').textContent=fmt(p.tier_10_30);document.getElementById('t-30100').textContent=fmt(p.tier_30_50);document.getElementById('t-100').textContent=fmt(topTier(p));}
+paint(FALLBACK);
+fetch(SB_URL+'/rest/v1/prices?key=eq.'+KEY+'&select=tier_under10,tier_10_30,tier_30_50,tier_100plus,teaser_thb',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}}).then(r=>r.json()).then(d=>{if(d&&d[0])paint(d[0]);}).catch(()=>{});
 function setLang(l){document.body.classList.remove('lang-th','lang-en');document.body.classList.add('lang-'+l);document.getElementById('lb-th').classList.toggle('on',l==='th');document.getElementById('lb-en').classList.toggle('on',l==='en');try{localStorage.setItem('tc-lang',l)}catch(e){}}
 (function(){try{setLang(localStorage.getItem('tc-lang')||'th')}catch(e){setLang('th')}})();
 </script>
