@@ -9,7 +9,7 @@
 :root{--bg:#0f1b2d;--card:#162338;--gold:#d4a73a;--text:#eef2f7;--muted:#8a94a6;--green:#22c55e;--red:#ef4444;--border:#243247}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans Thai",sans-serif;font-size:16px;line-height:1.5}
-.wrap{max-width:560px;margin:0 auto;padding:18px 16px 70px}
+.wrap{max-width:680px;margin:0 auto;padding:18px 16px 70px}
 h1{font-size:20px;margin:0;color:var(--gold)}
 h2{font-size:17px;margin:22px 0 10px;color:var(--gold)}
 .sub{color:var(--muted);font-size:13px;margin:4px 0 14px}
@@ -192,8 +192,8 @@ a{color:var(--gold)}
       <div class="card">
         <div class="sub" id="pdate" style="margin:0 0 10px"></div>
         <table>
-          <thead><tr><th><span class="th">เกรด</span><span class="en">Grade</span></th><th>&lt;10 kg</th><th>10–30</th><th>30–50</th></tr></thead>
-          <tbody id="rows"><tr><td colspan="4" style="text-align:center;color:var(--muted)">…</td></tr></tbody>
+          <thead><tr><th><span class="th">เกรด</span><span class="en">Grade</span></th><th>&lt;10 kg</th><th>10–30</th><th>30–100</th><th>≥100</th></tr></thead>
+          <tbody id="rows"><tr><td colspan="5" style="text-align:center;color:var(--muted)">…</td></tr></tbody>
         </table>
         <div class="rule"><span class="th">บาท/กก. ที่ ThaiCarbide จ่ายผู้ขาย · ราคาที่ต้องจ่ายจริงของแต่ละล็อตจะยืนยันในกลุ่ม LINE เสมอ</span><span class="en">THB per kg ThaiCarbide pays the seller. The exact amount for each lot is always confirmed in the LINE group.</span></div>
       </div>
@@ -240,7 +240,7 @@ async function load(){
     document.getElementById('login').style.display='none';document.getElementById('app').style.display='block';
     document.getElementById('sub').textContent=d.partner;
     document.getElementById('pdate').textContent=d.date;
-    document.getElementById('rows').innerHTML=d.grid.filter(g=>g.accepted!==false).map(g=>`<tr><td class="grade">${g.name_th}<small>${g.name_en}</small></td><td>${fmt(g.under10)}</td><td>${fmt(g.t10_30)}</td><td>${fmt(g.t30_50)}</td></tr>`).join('');
+    document.getElementById('rows').innerHTML=d.grid.filter(g=>g.accepted!==false).map(g=>{const t100=(g.t100plus==null||g.t100plus==='')?g.t30_50:g.t100plus;return `<tr><td class="grade">${g.name_th}<small>${g.name_en}</small></td><td>${fmt(g.under10)}</td><td>${fmt(g.t10_30)}</td><td>${fmt(g.t30_50)}</td><td>${fmt(t100)}</td></tr>`;}).join('');
     if(MODE==='buyer'){
       document.getElementById('actionCard').style.display='block';
       document.getElementById('counterFields').innerHTML=d.grid.map(g=>`<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><div style="flex:1;font-size:14px">${g.name_th}</div><input type="number" inputmode="numeric" data-key="${g.key}" placeholder="${fmt(g.under10)}" style="width:120px"></div>`).join('');

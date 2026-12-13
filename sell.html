@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://thaicarbide.com/sell.html">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LocalBusiness","name":"ThaiCarbide","legalName":"Arden Holdings Global Limited","description":"We buy used tungsten carbide scrap in Thailand. Best prices, paid instantly after weighing.","url":"https://thaicarbide.com","email":"thaicarbide@gmail.com","priceRange":"2200-2215 THB/kg","paymentAccepted":"PromptPay, Bank Transfer"}
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"ThaiCarbide","legalName":"Arden Holdings Global Limited","description":"We buy used tungsten carbide scrap in Thailand. Best prices, paid instantly after weighing.","url":"https://thaicarbide.com","email":"thaicarbide@gmail.com","priceRange":"1950-2200 THB/kg","paymentAccepted":"PromptPay, Bank Transfer"}
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18407290389"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-18407290389');</script>
@@ -157,7 +157,7 @@ h2.rt{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:26px;text
 
     <div class="quote">
       <div class="lbl"><span class="th">รับซื้อสูงสุด</span><span class="en">We pay up to</span></div>
-      <div class="amt gk" id="teaser">฿2,215<u>/kg</u></div>
+      <div class="amt gk" id="teaser">฿2,150<u>/kg</u></div>
       <div class="sub"><span class="th">คาร์ไบด์อินเสิร์ท · ราคาอัปเดตทุกวัน</span><span class="en">Carbide inserts · priced daily</span></div>
     </div>
     <div class="specrow">
@@ -295,18 +295,19 @@ h2.rt{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:26px;text
 const SB_URL='https://ltupwgytuayzopnsdvpc.supabase.co';
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx0dXB3Z3l0dWF5em9wbnNkdnBjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzI5OTg5MzIsImV4cCI6MjA4ODU3NDkzMn0.bwPshMqh_NZc7MBSzbzbezOeMWm3e81iz3rJJSrrZhE';
 const LINE_OA='@280uqpab';
-let PRICES={carbide_inserts:{tier_under10:2200,tier_10_30:2215,tier_30_50:2215,teaser_thb:2215},carbide_drills:{tier_under10:2200,tier_10_30:2215,tier_30_50:2215,teaser_thb:2215},mixed_carbide:{tier_under10:1335,tier_10_30:1385,tier_30_50:1435,teaser_thb:1435},sand_rills:{tier_under10:1925,tier_10_30:1975,tier_30_50:2025,teaser_thb:2025}};
+let PRICES={carbide_inserts:{tier_under10:1950,tier_10_30:2050,tier_30_50:2100,tier_100plus:2150,teaser_thb:2150},carbide_drills:{tier_under10:2000,tier_10_30:2100,tier_30_50:2150,tier_100plus:2200,teaser_thb:2200},mixed_carbide:{tier_under10:1335,tier_10_30:1385,tier_30_50:1435,tier_100plus:1435,teaser_thb:1435},sand_rills:{tier_under10:1925,tier_10_30:1975,tier_30_50:2025,tier_100plus:2025,teaser_thb:2025}};
 let selKey=null,selName=null,selDeliv=null;
 const fmt=n=>'฿'+Number(n).toLocaleString('en-US');
 const MATLBL={carbide_inserts:{th:'อินเสิร์ท',en:'Inserts'},carbide_drills:{th:'ดอกสว่าน / เอ็นมิล',en:'Drills / End mills'},mixed_carbide:{th:'คาร์ไบด์ผสม',en:'Mixed carbide'},sand_rills:{th:'แซนด์ริล / อื่นๆ',en:'Sand rills / other'}};
 const DELIVLBL={parcel:{th:'ส่งพัสดุฟรี (Kerry / J&T / ไปรษณีย์ไทย)',en:'Free parcel (Kerry / J&T / Thailand Post)'},self:{th:'มาส่งเอง (นัดหมาย)',en:'Self-delivery (by appointment)'},grab:{th:'GrabExpress (เราคืนค่าส่ง)',en:'GrabExpress (we reimburse)'}};
 function L(o){return document.body.classList.contains('lang-en')?o.en:o.th;}
 function prefillFromUrl(){try{const q=new URLSearchParams(location.search);const m=q.get('m'),kg=parseFloat(q.get('kg'));const btn=m&&document.getElementById('m-'+m);if(btn&&btn.style.display!=='none'){btn.click();}if(kg>0){const w=document.getElementById('weight');w.value=kg;calcPrice();}if(btn||kg>0){const el=document.getElementById('weight');if(el)el.scrollIntoView({behavior:'smooth',block:'center'});}}catch(e){}}
-async function loadPrices(){try{const r=await fetch(SB_URL+'/rest/v1/prices?select=*',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}});if(r.ok){(await r.json()).forEach(p=>{if(PRICES[p.key])PRICES[p.key]={tier_under10:+p.tier_under10,tier_10_30:+p.tier_10_30,tier_30_50:+p.tier_30_50,teaser_thb:+p.teaser_thb};});document.getElementById('teaser').innerHTML=fmt(PRICES.carbide_inserts.teaser_thb)+'<u>/kg</u>';calcPrice();}}catch(e){}}
+function fromRow(p){const t30=+p.tier_30_50;const raw=p.tier_100plus;return {tier_under10:+p.tier_under10,tier_10_30:+p.tier_10_30,tier_30_50:t30,tier_100plus:(raw==null||raw==='')?t30:+raw,teaser_thb:+p.teaser_thb};}
+async function loadPrices(){try{const r=await fetch(SB_URL+'/rest/v1/prices?select=*',{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}});if(r.ok){(await r.json()).forEach(p=>{if(PRICES[p.key])PRICES[p.key]=fromRow(p);});document.getElementById('teaser').innerHTML=fmt(PRICES.carbide_inserts.teaser_thb)+'<u>/kg</u>';calcPrice();}}catch(e){}}
 function pickMat(k,n,el){selKey=k;selName=n;document.querySelectorAll('.mat').forEach(b=>b.classList.remove('on'));el.classList.add('on');calcPrice();try{gtag('event','select_item',{item_category:k});}catch(_){}var _wf=document.getElementById('weight');if(_wf){setTimeout(function(){try{_wf.scrollIntoView({behavior:'smooth',block:'center'});_wf.focus();}catch(_){}},140);}}
 function pickDelivery(m,el){selDeliv=m;document.querySelectorAll('.dbtn').forEach(b=>b.classList.remove('on'));el.classList.add('on');['parcel','self','grab'].forEach(x=>document.getElementById('i-'+x).classList.toggle('show',x===m));}
-function tierPrice(p,w){if(w<=10)return p.tier_under10;if(w<=30)return p.tier_10_30;return p.tier_30_50;}
-function tierLabel(w){return w<=10?'≤10kg':w<=30?'10–30kg':'30–50kg';}
+function tierPrice(p,w){if(w<10)return p.tier_under10;if(w<30)return p.tier_10_30;if(w<100)return p.tier_30_50;return (p.tier_100plus==null||p.tier_100plus==='')?p.tier_30_50:p.tier_100plus;}
+function tierLabel(w){const th=!document.body.classList.contains('lang-en');if(w<10)return th?'<10 กก.':'<10 kg';if(w<30)return th?'10–30 กก.':'10–30 kg';if(w<100)return th?'30–100 กก.':'30–100 kg';return th?'≥100 กก.':'≥100 kg';}
 function calcPrice(){const w=parseFloat(document.getElementById('weight').value);const box=document.getElementById('pbox');if(!selKey||!w||w<=0){box.classList.remove('show');return;}const p=PRICES[selKey];const ppk=tierPrice(p,w);document.getElementById('pv').textContent=fmt(Math.round(w*ppk));document.getElementById('pt').textContent=fmt(ppk)+'/kg · '+tierLabel(w);box.classList.add('show');if(!sessionStorage.getItem('tc_pc')){sessionStorage.setItem('tc_pc','1');gtag('event','price_calculated',{material:selKey,weight_kg:w});}}
 function showErr(id,m){const e=document.getElementById(id);e.textContent=m;e.style.display='block';}
 function setStep(n){document.getElementById('st1').className='s'+(n>1?' done':n===1?' on':'');document.getElementById('st2').className='s'+(n>2?' done':n===2?' on':'');document.getElementById('st3').className='s'+(n===3?' on':'');}
@@ -370,7 +371,7 @@ async function confirmSale(){
   }catch(e){window.fetch=_origFetch;btn.disabled=false;btn.textContent=isEn?'🔒 Lock price & confirm sale':'🔒 ล็อกราคา · ยืนยันการขาย';showErr('err2',isEn?'Something went wrong. Try again or contact LINE @280uqpab':'เกิดข้อผิดพลาด ลองใหม่ หรือติดต่อ LINE @280uqpab');}
   window.fetch=_origFetch;
 }
-function setLang(l){document.body.classList.remove('lang-th','lang-en');document.body.classList.add('lang-'+l);document.getElementById('lb-th').classList.toggle('on',l==='th');document.getElementById('lb-en').classList.toggle('on',l==='en');try{localStorage.setItem('tc-lang',l)}catch(e){}}
+function setLang(l){document.body.classList.remove('lang-th','lang-en');document.body.classList.add('lang-'+l);document.getElementById('lb-th').classList.toggle('on',l==='th');document.getElementById('lb-en').classList.toggle('on',l==='en');try{localStorage.setItem('tc-lang',l)}catch(e){}try{calcPrice();}catch(e){}}
 (function(){try{setLang(localStorage.getItem('tc-lang')||'th')}catch(e){setLang('th')}})();
 loadPrices();
 window.addEventListener("load",()=>setTimeout(prefillFromUrl,600));
