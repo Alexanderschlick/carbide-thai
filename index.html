@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="geo.region" content="TH"><meta name="geo.placename" content="Bangkok">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LocalBusiness","name":"ThaiCarbide","legalName":"Arden Holdings Global Limited","parentOrganization":{"@type":"Organization","name":"Arden Holdings Global Limited","identifier":"CR 80816708","address":{"@type":"PostalAddress","streetAddress":"Unit 909, Prosperity Millennia Plaza, 663 King's Road","addressLocality":"Quarry Bay","addressCountry":"HK"}},"description":"We buy used tungsten carbide scrap in Thailand — inserts, drills, mixed carbide, sand rills. Best prices, paid instantly the moment we weigh and check the material.","url":"https://thaicarbide.com","telephone":"+66936969935","email":"thaicarbide@gmail.com","areaServed":{"@type":"Country","name":"Thailand"},"priceRange":"1600-1820 THB/kg","currenciesAccepted":"THB","paymentAccepted":"PromptPay, Bank Transfer","sameAs":["https://line.me/R/ti/p/@280uqpab"]}
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"ThaiCarbide","legalName":"Arden Holdings Global Limited","parentOrganization":{"@type":"Organization","name":"Arden Holdings Global Limited","identifier":"CR 80816708","address":{"@type":"PostalAddress","streetAddress":"Unit 909, Prosperity Millennia Plaza, 663 King's Road","addressLocality":"Quarry Bay","addressCountry":"HK"}},"description":"We buy used tungsten carbide scrap in Thailand — inserts, drills, and mixed carbide. Sand rills and wear parts only after a photo check. Best prices, paid instantly the moment we weigh and check the material.","url":"https://thaicarbide.com","telephone":"+66936969935","email":"thaicarbide@gmail.com","areaServed":{"@type":"Country","name":"Thailand"},"priceRange":"1600-1820 THB/kg","currenciesAccepted":"THB","paymentAccepted":"PromptPay, Bank Transfer","sameAs":["https://line.me/R/ti/p/@280uqpab"]}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
@@ -242,13 +242,8 @@ footer .legal{font-size:12px;color:var(--muted);margin-top:24px;padding-top:20px
       <img class="ph" src="https://images.weserv.nl/?url=ssl:ltupwgytuayzopnsdvpc.supabase.co/storage/v1/object/public/website/gallery/wearparts.jpg&amp;w=760&amp;h=600&amp;fit=cover&amp;q=68&amp;output=jpg" alt="Carbide sand rills and wear parts" loading="lazy">
       <h3 class="gk"><span class="th">แซนด์ริล / อะไหล่</span><span class="en">Sand rills / wear parts</span></h3>
       <div class="desc"><span class="th">รับซื้อหลังตรวจรูปถ่ายเท่านั้น 📷</span><span class="en">Bought after photo check only 📷</span></div>
-      <div class="price" id="p-sand">up to ฿2,025/kg</div>
-      <div class="tiers">
-        <div class="tier"><span><span class="th">&lt; 10 กก.</span><span class="en">&lt; 10 kg</span></span><span class="pr" id="san-u10">฿1,925</span></div>
-        <div class="tier"><span>10–30 <span class="th">กก.</span><span class="en">kg</span></span><span class="pr" id="san-1030">฿1,975</span></div>
-        <div class="tier"><span>30–100 <span class="th">กก.</span><span class="en">kg</span></span><span class="pr" id="san-30100">฿2,025</span></div>
-        <div class="tier"><span>≥100 <span class="th">กก.</span><span class="en">kg</span></span><span class="pr" id="san-100">฿2,025</span></div>
-      </div></div>
+      <div class="price" id="p-sand"><span class="th">ส่งรูปเพื่อให้ทีมตรวจ — ไม่มีราคามาตรฐาน</span><span class="en">Send a photo for manual review — no standard price</span></div>
+      </div>
   </div>
 </section>
 
@@ -295,7 +290,6 @@ footer .legal{font-size:12px;color:var(--muted);margin-top:24px;padding-top:20px
       <option value="carbide_inserts">Inserts · อินเสิร์ท</option>
       <option value="carbide_drills">Drills / End mills · ดอกสว่าน</option>
       <option value="mixed_carbide">Mixed carbide · คาร์ไบด์ผสม (photo check)</option>
-      <option value="sand_rills">Sand rills / wear parts · แซนด์ริล (photo check)</option>
     </select>
     <label><span class="th">น้ำหนักโดยประมาณ (กก.)</span><span class="en">Approximate weight (kg)</span></label>
     <input type="number" id="calc-weight" min="1" value="10" oninput="calcEstimate()">
@@ -395,7 +389,7 @@ function submitBiz(){
 <script>
 const SB_URL='https://ltupwgytuayzopnsdvpc.supabase.co';
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx0dXB3Z3l0dWF5em9wbnNkdnBjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzI5OTg5MzIsImV4cCI6MjA4ODU3NDkzMn0.bwPshMqh_NZc7MBSzbzbezOeMWm3e81iz3rJJSrrZhE';
-let PRICES={carbide_inserts:{tier_under10:1600,tier_10_30:1680,tier_30_50:1710,tier_100plus:1750,teaser_thb:1750},carbide_drills:{tier_under10:1680,tier_10_30:1750,tier_30_50:1790,tier_100plus:1820,teaser_thb:1820},mixed_carbide:{tier_under10:1335,tier_10_30:1385,tier_30_50:1435,tier_100plus:1435,teaser_thb:1435},sand_rills:{tier_under10:1925,tier_10_30:1975,tier_30_50:2025,tier_100plus:2025,teaser_thb:2025}};
+let PRICES={carbide_inserts:{tier_under10:1600,tier_10_30:1680,tier_30_50:1710,tier_100plus:1750,teaser_thb:1750},carbide_drills:{tier_under10:1680,tier_10_30:1750,tier_30_50:1790,tier_100plus:1820,teaser_thb:1820},mixed_carbide:{tier_under10:1335,tier_10_30:1385,tier_30_50:1435,tier_100plus:1435,teaser_thb:1435}};
 function fmt(n){return '฿'+Number(n).toLocaleString('en-US')}
 function topTier(p){const raw=p.tier_100plus;return (raw==null||raw==='')?+p.tier_30_50:+raw;}
 function fromRow(p){const t30=+p.tier_30_50;const raw=p.tier_100plus;return {tier_under10:+p.tier_under10,tier_10_30:+p.tier_10_30,tier_30_50:t30,tier_100plus:(raw==null||raw==='')?t30:+raw,teaser_thb:+p.teaser_thb};}
@@ -411,11 +405,9 @@ function paintPrices(){
   document.getElementById('p-inserts').textContent='up to '+fmt(PRICES.carbide_inserts.teaser_thb)+'/kg';
   document.getElementById('p-drills').textContent='up to '+fmt(PRICES.carbide_drills.teaser_thb)+'/kg';
   document.getElementById('p-mixed').textContent='up to '+fmt(PRICES.mixed_carbide.teaser_thb)+'/kg';
-  document.getElementById('p-sand').textContent='up to '+fmt(PRICES.sand_rills.teaser_thb)+'/kg';
   fillTiers('ins',PRICES.carbide_inserts);
   fillTiers('dri',PRICES.carbide_drills);
   fillTiers('mix',PRICES.mixed_carbide);
-  fillTiers('san',PRICES.sand_rills);
   calcEstimate();
 }
 async function loadPrices(){
@@ -425,6 +417,7 @@ async function loadPrices(){
 }
 function calcEstimate(){
   const k=document.getElementById('calc-type').value;const w=parseFloat(document.getElementById('calc-weight').value)||0;const p=PRICES[k];
+  if(!p){document.getElementById('calc-out').textContent='—';return;}
   const ppk=priceForKg(p,w);
   document.getElementById('calc-out').textContent=fmt(Math.round(w*ppk));
 }
