@@ -181,6 +181,7 @@
       color: var(--gold);
     }
     .mat-price span { font-size: 0.75rem; font-weight: 400; color: var(--gray); }
+    .mat-price.mat-review { font-size: 0.82rem; font-weight: 600; line-height: 1.35; }
 
     /* Weight input */
     .weight-row {
@@ -461,10 +462,10 @@
         <div class="mat-price">฿1,435 <span>/kg</span></div>
       </label>
       <label class="material-card" id="card-sand">
-        <input type="radio" name="material" value="sand" data-price="2025" data-name="ทรายคาร์ไบด์" data-name-en="Carbide Sand/Sludge">
+        <input type="radio" name="material" value="sand" data-review="1" data-name="ทรายคาร์ไบด์" data-name-en="Carbide Sand/Sludge">
         <div class="mat-name">ทรายคาร์ไบด์</div>
         <div class="mat-name-en">Carbide Sand / Sludge</div>
-        <div class="mat-price">฿2,025 <span>/kg</span></div>
+        <div class="mat-price mat-review">ส่งรูปเพื่อให้ทีมตรวจ<br><span>ไม่มีราคามาตรฐาน</span></div>
       </label>
     </div>
     <div class="error-msg" id="err-material">กรุณาเลือกประเภทวัสดุ</div>
@@ -620,7 +621,8 @@
       radio.checked = true;
       selectedMaterial = {
         value: radio.value,
-        price: parseInt(radio.dataset.price),
+        price: radio.dataset.price ? parseInt(radio.dataset.price, 10) : null,
+        review: radio.dataset.review === '1',
         name: radio.dataset.name,
         nameEn: radio.dataset.nameEn
       };
@@ -634,7 +636,10 @@
   function updateEstimate() {
     const weight = parseFloat(document.getElementById('weight').value) || 0;
     const est = document.getElementById('price-estimate');
-    if (selectedMaterial && weight > 0) {
+    if (selectedMaterial && selectedMaterial.review) {
+      document.getElementById('est-amount').textContent = 'ส่งรูปเพื่อให้ทีมตรวจ — ไม่มีราคามาตรฐาน';
+      est.classList.add('show');
+    } else if (selectedMaterial && weight > 0) {
       const amount = Math.round(selectedMaterial.price * weight);
       document.getElementById('est-amount').textContent = '฿' + amount.toLocaleString('th-TH');
       est.classList.add('show');
@@ -700,7 +705,7 @@
       document.getElementById('sum-material').textContent = selectedMaterial.name;
       document.getElementById('sum-weight').textContent = weight + ' kg';
       document.getElementById('sum-shipping').textContent = selectedShipping === 'courier' ? 'ไปรษณีย์ / Kerry' : 'รับถึงที่';
-      document.getElementById('sum-price').textContent = '฿' + Math.round(selectedMaterial.price * weight).toLocaleString('th-TH');
+      document.getElementById('sum-price').textContent = selectedMaterial.review ? 'ส่งรูปเพื่อให้ทีมตรวจ — ไม่มีราคามาตรฐาน' : '฿' + Math.round(selectedMaterial.price * weight).toLocaleString('th-TH');
       document.getElementById('sum-name').textContent = document.getElementById('fullname').value;
       document.getElementById('sum-phone').textContent = document.getElementById('phone').value;
       document.getElementById('sum-email').textContent = document.getElementById('email').value;
@@ -744,14 +749,14 @@
     btn.textContent = 'กำลังส่ง...';
 
     const weight = parseFloat(document.getElementById('weight').value);
-    const estimatedPrice = Math.round(selectedMaterial.price * weight);
+    const estimatedPrice = selectedMaterial.review ? null : Math.round(selectedMaterial.price * weight);
 
     const formData = new FormData();
     formData.append('_subject', 'คำสั่งขายคาร์ไบด์ใหม่ - ' + selectedMaterial.name);
     formData.append('material', selectedMaterial.name + ' (' + selectedMaterial.nameEn + ')');
-    formData.append('price_per_kg', '฿' + selectedMaterial.price + '/kg');
+    formData.append('price_per_kg', selectedMaterial.review ? 'ส่งรูปเพื่อให้ทีมตรวจ — ไม่มีราคามาตรฐาน' : '฿' + selectedMaterial.price + '/kg');
     formData.append('weight_kg', weight + ' kg');
-    formData.append('estimated_price', '฿' + estimatedPrice.toLocaleString('th-TH'));
+    formData.append('estimated_price', selectedMaterial.review ? 'รอตรวจรูป' : '฿' + estimatedPrice.toLocaleString('th-TH'));
     formData.append('shipping', selectedShipping === 'courier' ? 'ไปรษณีย์ / Kerry / Flash' : 'รับถึงที่ (Bangkok/Eastern Seaboard)');
     formData.append('fullname', document.getElementById('fullname').value);
     formData.append('phone', document.getElementById('phone').value);

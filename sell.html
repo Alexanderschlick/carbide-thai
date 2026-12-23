@@ -295,7 +295,7 @@ h2.rt{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:26px;text
 const SB_URL='https://ltupwgytuayzopnsdvpc.supabase.co';
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx0dXB3Z3l0dWF5em9wbnNkdnBjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzI5OTg5MzIsImV4cCI6MjA4ODU3NDkzMn0.bwPshMqh_NZc7MBSzbzbezOeMWm3e81iz3rJJSrrZhE';
 const LINE_OA='@280uqpab';
-let PRICES={carbide_inserts:{tier_under10:1600,tier_10_30:1680,tier_30_50:1710,tier_100plus:1750,teaser_thb:1750},carbide_drills:{tier_under10:1680,tier_10_30:1750,tier_30_50:1790,tier_100plus:1820,teaser_thb:1820},mixed_carbide:{tier_under10:1335,tier_10_30:1385,tier_30_50:1435,tier_100plus:1435,teaser_thb:1435},sand_rills:{tier_under10:1925,tier_10_30:1975,tier_30_50:2025,tier_100plus:2025,teaser_thb:2025}};
+let PRICES={carbide_inserts:{tier_under10:1600,tier_10_30:1680,tier_30_50:1710,tier_100plus:1750,teaser_thb:1750},carbide_drills:{tier_under10:1680,tier_10_30:1750,tier_30_50:1790,tier_100plus:1820,teaser_thb:1820},mixed_carbide:{tier_under10:1335,tier_10_30:1385,tier_30_50:1435,tier_100plus:1435,teaser_thb:1435}};
 let selKey=null,selName=null,selDeliv=null;
 const fmt=n=>'฿'+Number(n).toLocaleString('en-US');
 const MATLBL={carbide_inserts:{th:'อินเสิร์ท',en:'Inserts'},carbide_drills:{th:'ดอกสว่าน / เอ็นมิล',en:'Drills / End mills'},mixed_carbide:{th:'คาร์ไบด์ผสม',en:'Mixed carbide'},sand_rills:{th:'แซนด์ริล / อื่นๆ',en:'Sand rills / other'}};
@@ -308,7 +308,7 @@ function pickMat(k,n,el){selKey=k;selName=n;document.querySelectorAll('.mat').fo
 function pickDelivery(m,el){selDeliv=m;document.querySelectorAll('.dbtn').forEach(b=>b.classList.remove('on'));el.classList.add('on');['parcel','self','grab'].forEach(x=>document.getElementById('i-'+x).classList.toggle('show',x===m));}
 function tierPrice(p,w){if(w<10)return p.tier_under10;if(w<30)return p.tier_10_30;if(w<100)return p.tier_30_50;return (p.tier_100plus==null||p.tier_100plus==='')?p.tier_30_50:p.tier_100plus;}
 function tierLabel(w){const th=!document.body.classList.contains('lang-en');if(w<10)return th?'<10 กก.':'<10 kg';if(w<30)return th?'10–30 กก.':'10–30 kg';if(w<100)return th?'30–100 กก.':'30–100 kg';return th?'≥100 กก.':'≥100 kg';}
-function calcPrice(){const w=parseFloat(document.getElementById('weight').value);const box=document.getElementById('pbox');if(!selKey||!w||w<=0){box.classList.remove('show');return;}const p=PRICES[selKey];const ppk=tierPrice(p,w);document.getElementById('pv').textContent=fmt(Math.round(w*ppk));document.getElementById('pt').textContent=fmt(ppk)+'/kg · '+tierLabel(w);box.classList.add('show');if(!sessionStorage.getItem('tc_pc')){sessionStorage.setItem('tc_pc','1');gtag('event','price_calculated',{material:selKey,weight_kg:w});}}
+function calcPrice(){const w=parseFloat(document.getElementById('weight').value);const box=document.getElementById('pbox');if(!selKey||!w||w<=0){box.classList.remove('show');return;}const p=PRICES[selKey];if(!p){box.classList.remove('show');return;}const ppk=tierPrice(p,w);document.getElementById('pv').textContent=fmt(Math.round(w*ppk));document.getElementById('pt').textContent=fmt(ppk)+'/kg · '+tierLabel(w);box.classList.add('show');if(!sessionStorage.getItem('tc_pc')){sessionStorage.setItem('tc_pc','1');gtag('event','price_calculated',{material:selKey,weight_kg:w});}}
 function showErr(id,m){const e=document.getElementById(id);e.textContent=m;e.style.display='block';}
 function setStep(n){document.getElementById('st1').className='s'+(n>1?' done':n===1?' on':'');document.getElementById('st2').className='s'+(n>2?' done':n===2?' on':'');document.getElementById('st3').className='s'+(n===3?' on':'');}
 function showReview(){
@@ -320,7 +320,8 @@ function showReview(){
   if(!selKey)return showErr('err',isEn?'Please select a carbide type.':'กรุณาเลือกประเภทคาร์ไบด์ครับ');
   if(!w||w<3)return showErr('err',isEn?'Please enter the weight (from 3 kg).':'กรุณาใส่น้ำหนัก (ตั้งแต่ 3 กก.) ครับ');
   if(!phone)return showErr('err',isEn?'Please enter a phone number.':'กรุณาใส่เบอร์โทรครับ');
-  const p=PRICES[selKey];const ppk=tierPrice(p,w);const total=Math.round(w*ppk);
+  const p=PRICES[selKey];if(!p)return showErr('err',isEn?'This material needs a photo review — send photos via LINE.':'วัสดุนี้ต้องส่งรูปให้ทีมตรวจ กรุณาส่งรูปทาง LINE ครับ');
+  const ppk=tierPrice(p,w);const total=Math.round(w*ppk);
   document.getElementById('r-mat').textContent=L(MATLBL[selKey]);
   document.getElementById('r-weight').textContent=w+' kg';
   document.getElementById('r-ppk').textContent=fmt(ppk)+'/kg · '+tierLabel(w);
